@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { tr, url, type Lang } from '../i18n';
+import { profile, tagline, bio, interests, news } from '../data/site';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const featured = projects.filter((p) => p.featured).slice(0, 3);
+const t = {
+  news: { en: 'News', it: 'Novità' },
+  highlights: { en: 'Highlights', it: 'In evidenza' },
+  all: { en: 'All projects and tools →', it: 'Tutti i progetti e i tool →' },
+  students: { en: 'Looking for a thesis?', it: 'Cerchi una tesi?' },
+  studentsText: {
+    en: 'I supervise BSc and MSc theses on serious games, gamification, modeling tools and AI for education.',
+    it: 'Seguo tesi triennali e magistrali su serious game, gamification, strumenti di modellazione e AI per l’educazione.',
+  },
+  topics: { en: 'See open topics →', it: 'Vedi gli argomenti disponibili →' },
+};
+---
+<Base lang={lang} description={tr(tagline, lang)}>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">{tr(profile.role, lang)}</div>
+      <h1>{profile.name}</h1>
+      <p class="lede">{tr(tagline, lang)}</p>
+      <ul class="roles">
+        {profile.affiliations.map((a) => (
+          <li><a href={a.url}>{tr(a.name, lang)}</a><br /><span class="unit">{tr(a.unit, lang)}</span></li>
+        ))}
+      </ul>
+      <ul class="links">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        {profile.links.slice(0, 4).map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}
+      </ul>
+    </div>
+    <img class="portrait" src={profile.photo} alt={profile.name} width="260" height="260" />
+  </section>
+
+  <div class="two-col">
+    <section>
+      <h2>{lang === 'en' ? 'About' : 'Chi sono'}</h2>
+      {bio.map((p) => <p>{tr(p, lang)}</p>)}
+      <ul class="pills">{interests.map((i) => <li>{tr(i, lang)}</li>)}</ul>
+    </section>
+    <section>
+      <h2>{tr(t.news, lang)}</h2>
+      <ul class="news">
+        {news.map((n) => (
+          <li><time>{n.date}</time><span>{n.url ? <a href={n.url}>{tr(n.text, lang)}</a> : tr(n.text, lang)}</span></li>
+        ))}
+      </ul>
+      <div class="callout">
+        <h3>{tr(t.students, lang)}</h3>
+        <p>{tr(t.studentsText, lang)}</p>
+        <p><a href={url('/theses', lang)}>{tr(t.topics, lang)}</a></p>
+      </div>
+    </section>
+  </div>
+
+  <h2>{tr(t.highlights, lang)}</h2>
+  <div class="grid">
+    {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
+  </div>
+  <p style="margin-top:1.2rem"><a href={url('/projects', lang)}>{tr(t.all, lang)}</a></p>
+</Base>

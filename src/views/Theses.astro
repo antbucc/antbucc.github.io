@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr, type Lang } from '../i18n';
+import { openTopics, supervised } from '../data/theses';
+import { profile } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Theses', it: 'Tesi' },
+  lede: {
+    en: 'Bachelor’s and Master’s thesis topics on serious games, gamification, modeling tools and AI for education. Topics can be adapted to your interests: write to me with a short note about yourself.',
+    it: 'Argomenti di tesi triennale e magistrale su serious game, gamification, strumenti di modellazione e AI per l’educazione. Gli argomenti si possono adattare ai tuoi interessi: scrivimi con una breve presentazione.',
+  },
+  open: { en: 'Open topics', it: 'Argomenti disponibili' },
+  skills: { en: 'Useful skills:', it: 'Competenze utili:' },
+  contact: { en: 'Get in touch →', it: 'Contattami →' },
+  done: { en: 'Supervised theses', it: 'Tesi seguite' },
+  thesis: { en: 'Title', it: 'Titolo' },
+  student: { en: 'Student', it: 'Studente' },
+  year: { en: 'Year', it: 'Anno' },
+};
+---
+<Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
+  <header class="page-head">
+    <h1>{tr(t.title, lang)}</h1>
+    <p class="lede">{tr(t.lede, lang)}</p>
+  </header>
+
+  <h2>{tr(t.open, lang)}</h2>
+  <div class="grid">
+    {openTopics.map((x) => (
+      <article class="card">
+        <h3>{tr(x.title, lang)}</h3>
+        <p>{tr(x.description, lang)}</p>
+        <p class="kind"><strong>{tr(t.skills, lang)}</strong> {tr(x.skills, lang)}</p>
+        <div class="actions">
+          <a href={`mailto:${profile.email}?subject=${encodeURIComponent((lang === 'en' ? 'Thesis: ' : 'Tesi: ') + tr(x.title, lang))}`}>{tr(t.contact, lang)}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>{tr(t.done, lang)}</h2>
+  {supervised.map((g) => (
+    <>
+      <h3 style="margin-top:1.8rem">{tr(g.level, lang)}</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>{tr(t.thesis, lang)}</th><th>{tr(t.student, lang)}</th><th>{tr(t.year, lang)}</th></tr></thead>
+          <tbody>
+            {g.items.map((s) => (
+              <tr>
+                <td>{s.title}<br /><span class="kind" style="font-size:.85rem;color:var(--muted)">{s.institution}</span></td>
+                <td>{s.student}</td>
+                <td class="num">{s.year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ))}
+</Base>

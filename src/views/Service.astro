@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr, type Lang } from '../i18n';
+import { editorial, memberships, awards, reviewerAwards } from '../data/service';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Service & Awards', it: 'Servizi e Premi' },
+  lede: {
+    en: 'Editorial work, professional memberships and recognitions.',
+    it: 'Attività editoriale, affiliazioni professionali e riconoscimenti.',
+  },
+  editorial: { en: 'Editorial boards', it: 'Comitati editoriali' },
+  community: { en: 'Community', it: 'Comunità scientifica' },
+  awards: { en: 'Awards', it: 'Premi' },
+};
+---
+<Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
+  <header class="page-head">
+    <h1>{tr(t.title, lang)}</h1>
+    <p class="lede">{tr(t.lede, lang)}</p>
+  </header>
+
+  <div class="two-col">
+    <section>
+      <h2 style="margin-top:0">{tr(t.editorial, lang)}</h2>
+      <table>
+        <tbody>
+          {editorial.map((e) => <tr><td><strong>{e.journal}</strong></td><td class="num">{tr(e.role, lang)}</td></tr>)}
+        </tbody>
+      </table>
+      <h2>{tr(t.community, lang)}</h2>
+      <ul>{memberships.map((m) => <li>{tr(m, lang)}</li>)}</ul>
+    </section>
+    <section>
+      <h2 style="margin-top:0">{tr(t.awards, lang)}</h2>
+      <ul class="awards">
+        {awards.map((a) => (
+          <li><span class="y">{a.year}</span><span><strong>{a.title}</strong><br />{a.work}</span></li>
+        ))}
+      </ul>
+      <p class="kind" style="color:var(--muted);font-size:.92rem;margin-top:1rem">{tr(reviewerAwards, lang)}</p>
+      <div class="award-imgs">
+        {awards.filter((a) => a.image).map((a) => <img src={a.image} alt={a.title} loading="lazy" />)}
+      </div>
+    </section>
+  </div>
+</Base>

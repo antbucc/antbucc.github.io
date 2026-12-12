@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { nav, ui, tr, url, switchPath, type Lang } from '../i18n';
+import { profile } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description: string;
+}
+const { lang, title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${tr(profile.role, lang)}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const other: Lang = lang === 'en' ? 'it' : 'en';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const enHref = new URL(switchPath(Astro.url.pathname, 'en'), Astro.site);
+const itHref = new URL(switchPath(Astro.url.pathname, 'it'), Astro.site);
+const isCurrent = (p: string) => (url(p, lang) === path ? 'page' : undefined);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="it" href={itHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(profile.photo, Astro.site)} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'it_IT'} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.role.en,
+      image: new URL(profile.photo, Astro.site).href,
+      url: Astro.site?.href,
+      email: `mailto:${profile.email}`,
+      affiliation: [
+        { '@type': 'CollegeOrUniversity', name: "University of L'Aquila" },
+        { '@type': 'ResearchOrganization', name: 'Fondazione Bruno Kessler' },
+      ],
+      sameAs: profile.links.map((l) => l.url),
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{tr(ui.skip, lang)}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('/', lang)}>{profile.name}</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav">{tr(ui.menu, lang)}</button>
+        <nav class="nav" id="nav" aria-label="Main">
+          {nav.map((n) => <a href={url(n.path, lang)} aria-current={isCurrent(n.path)}>{tr(n.label, lang)}</a>)}
+          <a class="lang" href={switchPath(Astro.url.pathname, other)} hreflang={other} lang={other}>
+            {other === 'it' ? 'Italiano' : 'English'}
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <strong>{profile.name}</strong><br />
+          {profile.address}<br />
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+        <div>
+          {profile.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} rel="me noopener">{l.label}</a></>)}
+          <br />© {new Date().getFullYear()} {profile.name}
+        </div>
+      </div>
+    </footer>
+    <script>
+      const btn = document.querySelector('.menu-btn');
+      const navEl = document.getElementById('nav');
+      btn?.addEventListener('click', () => {
+        const open = navEl!.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

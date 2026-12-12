@@ -1,0 +1,23 @@
+---
+import { tr, ui, type Lang } from '../i18n';
+import type { Project } from '../data/projects';
+
+interface Props { p: Project; lang: Lang }
+const { p, lang } = Astro.props;
+const label = { website: ui.website, code: ui.code, video: ui.video, docs: ui.docs };
+---
+<article class="card" id={p.id}>
+  {p.image && (
+    <div class:list={['card-media', { contain: p.imageFit === 'contain' }]}>
+      <img src={p.image} alt={`${p.name} logo`} loading="lazy" />
+    </div>
+  )}
+  <h3>{p.name}</h3>
+  <div class="kind">{tr(p.kind, lang)}</div>
+  <p>{tr(p.description, lang)}</p>
+  {p.links.length > 0 && (
+    <div class="actions">
+      {p.links.map((l) => <a href={l.url} rel="noopener">{tr(label[l.kind], lang)} ↗</a>)}
+    </div>
+  )}
+</article>

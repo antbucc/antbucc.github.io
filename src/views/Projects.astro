@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { tr, type Lang } from '../i18n';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Projects & Tools', it: 'Progetti e Tool' },
+  lede: {
+    en: 'Labs, platforms and research prototypes I lead or contribute to. Most are open source.',
+    it: 'Laboratori, piattaforme e prototipi di ricerca che coordino o a cui contribuisco. La maggior parte è open source.',
+  },
+  active: { en: 'Active', it: 'Attivi' },
+  earlier: { en: 'Research prototypes', it: 'Prototipi di ricerca' },
+};
+---
+<Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
+  <header class="page-head">
+    <h1>{tr(t.title, lang)}</h1>
+    <p class="lede">{tr(t.lede, lang)}</p>
+  </header>
+  <h2>{tr(t.active, lang)}</h2>
+  <div class="grid">{projects.filter((p) => p.featured).map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+  <h2>{tr(t.earlier, lang)}</h2>
+  <div class="grid">{projects.filter((p) => !p.featured).map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+</Base>

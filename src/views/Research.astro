@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr, ui, url, type Lang } from '../i18n';
+import { current, past } from '../data/research';
+import { byId } from '../data/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Research', it: 'Ricerca' },
+  lede: {
+    en: 'I build models, languages and tools that make software systems adaptive, engaging and useful for learning, grounded in model-driven engineering and evaluated with real users.',
+    it: 'Sviluppo modelli, linguaggi e strumenti che rendono i sistemi software adattivi, coinvolgenti e utili per l’apprendimento, con un approccio di model-driven engineering e valutazioni con utenti reali.',
+  },
+  related: { en: 'Related:', it: 'Correlati:' },
+};
+const related = (ids?: string[]) => (ids ?? []).map(byId).filter((p) => p !== undefined);
+---
+<Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
+  <header class="page-head">
+    <h1>{tr(t.title, lang)}</h1>
+    <p class="lede">{tr(t.lede, lang)}</p>
+  </header>
+
+  {current.map((r) => (
+    <section class="topic" id={r.id}>
+      <div>
+        <h3>{tr(r.title, lang)}</h3>
+        <ul class="pills">{r.keywords.map((k) => <li>{k}</li>)}</ul>
+      </div>
+      <div>
+        <p>{tr(r.summary, lang)}</p>
+        {related(r.projects).length > 0 && (
+          <p class="related">{tr(t.related, lang)}{' '}
+            {related(r.projects).map((p, i) => <>{i > 0 && ', '}<a href={`${url('/projects', lang)}#${p!.id}`}>{p!.name}</a></>)}
+          </p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <h2>{tr(ui.past, lang)}</h2>
+  <div class="grid">
+    {past.map((r) => (
+      <article class="card">
+        <h3>{tr(r.title, lang)}</h3>
+        <p>{tr(r.summary, lang)}</p>
+      </article>
+    ))}
+  </div>
+</Base>

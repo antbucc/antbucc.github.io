@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { tr, type Lang } from '../i18n';
+import { books, papers } from '../data/publications';
+import { profile } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  title: { en: 'Publications', it: 'Pubblicazioni' },
+  lede: {
+    en: 'Books and a selection of recent journal articles. The complete and up-to-date list is on Google Scholar and DBLP.',
+    it: 'Libri e una selezione di articoli recenti su rivista. L’elenco completo e aggiornato è su Google Scholar e DBLP.',
+  },
+  books: { en: 'Books', it: 'Libri' },
+  edited: { en: 'Edited volume', it: 'Volume curato' },
+  selected: { en: 'Selected journal articles', it: 'Articoli su rivista selezionati' },
+  all: { en: 'All', it: 'Tutti' },
+};
+const tags = [...new Set(papers.flatMap((p) => p.tags))].sort();
+const profiles = profile.links.filter((l) => ['Google Scholar', 'DBLP', 'Scopus'].includes(l.label));
+---
+<Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
+  <header class="page-head">
+    <h1>{tr(t.title, lang)}</h1>
+    <p class="lede">{tr(t.lede, lang)}</p>
+    <div class="profiles">
+      {profiles.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.url} rel="noopener">{l.label} ↗</a>)}
+    </div>
+  </header>
+
+  <h2>{tr(t.books, lang)}</h2>
+  <div class="books">
+    {books.map((b) => (
+      <a class="book" href={`https://doi.org/${b.doi}`} rel="noopener">
+        <img src={b.cover} alt={`Cover: ${b.title}`} loading="lazy" />
+        <strong>{b.title}</strong>
+        <span>{b.subtitle}</span><br />
+        <span>Springer, {b.year}</span>
+      </a>
+    ))}
+  </div>
+
+  <h2>{tr(t.selected, lang)}</h2>
+  <div class="filters" role="group" aria-label="Filter">
+    <button type="button" data-tag="" aria-pressed="true">{tr(t.all, lang)}</button>
+    {tags.map((tag) => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
+  </div>
+  <ol class="pubs">
+    {papers.map((p) => (
+      <li class="pub" data-tags={p.tags.join('|')}>
+        <span class="y">{p.year}</span>
+        <div>
+          <a class="t" href={`https://doi.org/${p.doi}`} rel="noopener">{p.title}</a><br />
+          <span class="a" set:html={p.authors.replace('A. Bucchiarone', '<strong>A. Bucchiarone</strong>')} /><br />
+          <span class="v">{p.venue}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const items = document.querySelectorAll<HTMLElement>('.pub');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const tag = b.dataset.tag!;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        items.forEach((li) => {
+          li.hidden = !!tag && !li.dataset.tags!.split('|').includes(tag);
+        });
+      }),
+    );
+  </script>
+</Base>
