@@ -11,13 +11,13 @@ export type Topic = {
 export const current: Topic[] = [
   {
     id: 'genai-education',
-    title: { en: 'Generative AI for educators', it: 'AI generativa per i docenti' },
+    title: { en: 'AI literacy and generative AI in education', it: 'Alfabetizzazione all’AI e AI generativa nella formazione' },
     summary: {
-      en: 'Within the Erasmus+ project ENCORE we built the Enabler for Educators (E4E), a low-code platform that helps teachers design lesson plans by combining Open Educational Resources with generative AI. Teachers can explore OER on green, digital and entrepreneurial skills, define learning objectives with the revised Bloom’s taxonomy, and review and edit AI-generated activities. We study how this affects lesson planning time, content reuse and adaptation to learners’ needs.',
-      it: 'Nel progetto Erasmus+ ENCORE abbiamo sviluppato l’Enabler for Educators (E4E), una piattaforma low-code che aiuta i docenti a progettare lezioni combinando Open Educational Resources e AI generativa. I docenti esplorano OER su competenze green, digitali e imprenditoriali, definiscono obiettivi di apprendimento con la tassonomia di Bloom rivista e rivedono le attività generate dall’AI. Studiamo l’effetto su tempi di progettazione, riuso dei contenuti e adattamento ai bisogni degli studenti.',
+      en: 'As scientific coordinator of AIM-PRO and STEMMING, I work on AI literacy and deep-tech skills across higher education, vocational training and industry. In the earlier Erasmus+ project ENCORE we built the Enabler for Educators (E4E), a low-code platform that helps teachers design lesson plans by combining Open Educational Resources with generative AI. Teachers can explore OER on green, digital and entrepreneurial skills, define learning objectives with the revised Bloom’s taxonomy, and review and edit AI-generated activities. We study how this affects lesson planning time, content reuse and adaptation to learners’ needs.',
+      it: 'Come coordinatore scientifico di AIM-PRO e STEMMING lavoro sull’alfabetizzazione all’AI e sulle competenze deep tech tra università, formazione professionale e imprese. Nel precedente progetto Erasmus+ ENCORE abbiamo sviluppato l’Enabler for Educators (E4E), una piattaforma low-code che aiuta i docenti a progettare lezioni combinando Open Educational Resources e AI generativa. I docenti esplorano OER su competenze green, digitali e imprenditoriali, definiscono obiettivi di apprendimento con la tassonomia di Bloom rivista e rivedono le attività generate dall’AI. Studiamo l’effetto su tempi di progettazione, riuso dei contenuti e adattamento ai bisogni degli studenti.',
     },
     keywords: ['OER', 'LLM', 'Learning design', 'Low-code'],
-    projects: ['encore', 'promptdeck'],
+    projects: ['aimpro', 'stemming', 'encore', 'promptdeck'],
   },
   {
     id: 'adaptive-learning',
@@ -57,6 +57,7 @@ export const current: Topic[] = [
       it: 'Usiamo il model-driven engineering per costruire digital twin che rappresentano non solo componenti tecnologiche ma anche persone e dinamiche sociali. Due elementi sono centrali: strategie motivazionali come la gamification per sostenere la partecipazione, e monitoraggio e predizione adattivi per guidare l’ecosistema. I casi di studio includono l’accesso alla mobilità nelle aree rurali, la riduzione dello spreco alimentare in città e digital twin educativi per l’alfabetizzazione all’AI.',
     },
     keywords: ['Digital twins', 'Co-design', 'Sustainability'],
+    projects: ['aimpro'],
   },
   {
     id: 'mobility',

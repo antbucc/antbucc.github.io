@@ -7,7 +7,7 @@ import { projects } from '../data/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const featured = projects.filter((p) => p.featured).slice(0, 3);
+const featured = projects.filter((p) => p.featured).slice(0, 6);
 const t = {
   news: { en: 'News', it: 'Novità' },
   highlights: { en: 'Highlights', it: 'In evidenza' },

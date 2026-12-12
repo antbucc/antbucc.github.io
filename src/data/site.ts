@@ -42,8 +42,8 @@ export const bio: L[] = [
     it: 'La mia ricerca sviluppa modelli, linguaggi e strumenti per sistemi adattivi (collettivi), sistemi digitali motivazionali basati sulla gamification e tecnologie per l’educazione, con un approccio di Model-Driven Engineering. I lavori più recenti riguardano l’AI generativa per docenti e studenti, i digital twin di ecosistemi socio-tecnici e i serious game.',
   },
   {
-    en: 'I have contributed to many national and European R&D projects, including the Erasmus+ project ENCORE. I am a Senior Member of IEEE and serve as Associate Editor for IEEE Software, IEEE Transactions on Education, IEEE Transactions on Games, IEEE Transactions on Intelligent Transportation Systems, IEEE Technology and Society Magazine and the Journal of Object Technology.',
-    it: 'Ho partecipato a numerosi progetti di ricerca nazionali ed europei, tra cui il progetto Erasmus+ ENCORE. Sono Senior Member IEEE e Associate Editor di IEEE Software, IEEE Transactions on Education, IEEE Transactions on Games, IEEE Transactions on Intelligent Transportation Systems, IEEE Technology and Society Magazine e Journal of Object Technology.',
+    en: 'I am the scientific coordinator of two European projects: AIM-PRO (Erasmus+ Alliance for Innovation on AI literacy) and STEMMING (EIT Higher Education Initiative on deep-tech mini-credentials). Earlier I contributed to many national and European R&D projects, including the Erasmus+ project ENCORE. I am a Senior Member of IEEE and serve as Associate Editor for IEEE Software, IEEE Transactions on Education, IEEE Transactions on Games, IEEE Transactions on Intelligent Transportation Systems, IEEE Technology and Society Magazine and the Journal of Object Technology.',
+    it: 'Sono coordinatore scientifico di due progetti europei: AIM-PRO (Erasmus+ Alliance for Innovation sull’alfabetizzazione all’AI) e STEMMING (EIT Higher Education Initiative sulle mini-credential deep tech). In precedenza ho partecipato a numerosi progetti di ricerca nazionali ed europei, tra cui il progetto Erasmus+ ENCORE. Sono Senior Member IEEE e Associate Editor di IEEE Software, IEEE Transactions on Education, IEEE Transactions on Games, IEEE Transactions on Intelligent Transportation Systems, IEEE Technology and Society Magazine e Journal of Object Technology.',
   },
 ];
 
@@ -58,6 +58,22 @@ export const interests: L[] = [
 
 /** Short news items shown on the home page — newest first. Edit freely. */
 export const news: { date: string; text: L; url?: string }[] = [
+  {
+    date: '2026',
+    text: {
+      en: 'STEMMING, an EIT Higher Education Initiative project on STEM mini-credentials, starts (Sep 2026 – Oct 2028).',
+      it: 'Parte STEMMING, progetto EIT Higher Education Initiative sulle mini-credential STEM (set. 2026 – ott. 2028).',
+    },
+    url: 'https://stemming.eu/',
+  },
+  {
+    date: '2026',
+    text: {
+      en: 'Kick-off in L’Aquila of AIM-PRO, the Erasmus+ Alliance for Innovation on AI literacy that I coordinate.',
+      it: 'Kick-off all’Aquila di AIM-PRO, l’Erasmus+ Alliance for Innovation sull’alfabetizzazione all’AI che coordino.',
+    },
+    url: 'https://aim-pro.eu/',
+  },
   {
     date: '2026',
     text: {

@@ -14,6 +14,32 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'aimpro',
+    name: 'AIM-PRO',
+    kind: { en: 'Erasmus+ Alliance for Innovation · Scientific coordinator', it: 'Erasmus+ Alliance for Innovation · Coordinatore scientifico' },
+    description: {
+      en: 'AI Literacy for Multidisciplinary Professional Readiness and Outreach: a 36-month project coordinated by the University of L’Aquila with 15 partners from academia, vocational training and industry. It co-develops open AI literacy resources, combining Open Education, generative AI, model-driven engineering and digital twins, with tools for educators and learners.',
+      it: 'AI Literacy for Multidisciplinary Professional Readiness and Outreach: un progetto di 36 mesi coordinato dall’Università dell’Aquila con 15 partner tra università, formazione professionale e imprese. Sviluppa risorse aperte per l’alfabetizzazione all’AI, combinando Open Education, AI generativa, model-driven engineering e digital twin, con strumenti per docenti e studenti.',
+    },
+    image: '/img/projects/aimpro-logo.png',
+    imageFit: 'contain',
+    links: [{ kind: 'website', url: 'https://aim-pro.eu/' }],
+    featured: true,
+  },
+  {
+    id: 'stemming',
+    name: 'STEMMING',
+    kind: { en: 'EIT Higher Education Initiative · Scientific coordinator', it: 'EIT Higher Education Initiative · Coordinatore scientifico' },
+    description: {
+      en: 'European universities and industry partners offering free STEM mini-credentials in deep tech: agentic AI, smart green and solar, quantum trust and security, and venture and entrepreneurship, with EIT HEI certification. September 2026 – October 2028.',
+      it: 'Università europee e partner industriali offrono mini-credential STEM gratuite sulle deep tech: AI agentica, solare e tecnologie green, sicurezza quantistica e imprenditorialità, con certificazione EIT HEI. Settembre 2026 – ottobre 2028.',
+    },
+    image: '/img/projects/stemming-logo.svg',
+    imageFit: 'contain',
+    links: [{ kind: 'website', url: 'https://stemming.eu/' }],
+    featured: true,
+  },
+  {
     id: 'createlab',
     name: 'CreateLab',
     kind: { en: 'Lab · University of L’Aquila', it: 'Laboratorio · Università dell’Aquila' },
@@ -88,7 +114,7 @@ export const projects: Project[] = [
   {
     id: 'encore',
     name: 'ENCORE · E4E',
-    kind: { en: 'Erasmus+ project · platform', it: 'Progetto Erasmus+ · piattaforma' },
+    kind: { en: 'Erasmus+ project (2022–2025) · platform', it: 'Progetto Erasmus+ (2022–2025) · piattaforma' },
     description: {
       en: 'The Enabler for Educators: a platform that helps teachers build lesson plans from Open Educational Resources with the help of generative AI.',
       it: 'L’Enabler for Educators: una piattaforma che aiuta i docenti a costruire lezioni a partire da Open Educational Resources con l’aiuto dell’AI generativa.',
