@@ -1,21 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { tr, type Lang } from '../i18n';
-import { currentCourses, pastCourses } from '../data/teaching';
+import { univaq, unitn, roles } from '../data/teaching';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
   title: { en: 'Teaching', it: 'Didattica' },
   lede: {
-    en: 'I teach programming and software engineering, and I bring games and modeling tools such as PolyGloT and Jjodel into the classroom.',
-    it: 'Insegno programmazione e ingegneria del software, e porto in aula giochi e strumenti di modellazione come PolyGloT e Jjodel.',
+    en: 'I teach programming, mobile development and the engineering of gamified systems, and I bring games and modeling tools such as PolyGloT and Jjodel into the classroom.',
+    it: 'Insegno programmazione, sviluppo mobile e ingegneria dei sistemi gamificati, e porto in aula giochi e strumenti di modellazione come PolyGloT e Jjodel.',
   },
-  current: { en: 'Current courses', it: 'Corsi attuali' },
-  past: { en: 'Previous teaching', it: 'Insegnamenti precedenti' },
+  univaq: { en: "University of L'Aquila", it: "Università degli Studi dell'Aquila" },
+  univaqNote: { en: 'Courses I hold as an Associate Professor at DISIM.', it: 'Insegnamenti di cui sono titolare come Professore Associato al DISIM.' },
+  unitn: { en: 'University of Trento', it: 'Università di Trento' },
+  unitnNote: {
+    en: 'Teaching at the Department of Information Engineering and Computer Science (DISI) and in the doctoral school, while a researcher at FBK.',
+    it: 'Attività didattica al Dipartimento di Ingegneria e Scienza dell’Informazione (DISI) e nella scuola di dottorato, durante il periodo da ricercatore in FBK.',
+  },
   course: { en: 'Course', it: 'Insegnamento' },
-  program: { en: 'Programme', it: 'Corso di studio' },
+  programme: { en: 'Programme', it: 'Corso di studio' },
   years: { en: 'Academic years', it: 'Anni accademici' },
+  role: { en: 'Role', it: 'Ruolo' },
 };
 ---
 <Base lang={lang} title={tr(t.title, lang)} description={tr(t.lede, lang)}>
@@ -24,26 +30,30 @@ const t = {
     <p class="lede">{tr(t.lede, lang)}</p>
   </header>
 
-  <h2>{tr(t.current, lang)}</h2>
+  <h2>{tr(t.univaq, lang)}</h2>
+  <p class="kind" style="color:var(--muted)">{tr(t.univaqNote, lang)}</p>
   <div class="grid">
-    {currentCourses.map((c) => (
+    {univaq.map((c) => (
       <article class="card">
-        <div class="eyebrow">{c.year} · {c.credits}</div>
+        <div class="eyebrow">{c.years}</div>
         <h3>{tr(c.title, lang)}</h3>
-        <p class="kind" style="margin:0">{tr(c.program, lang)}<br />{tr(c.university, lang)}</p>
+        <p class="kind" style="margin-bottom:.6rem">{tr(c.programme, lang)}</p>
+        <p style="font-size:.88rem;margin:0;color:var(--muted)">{tr(c.details, lang)} · <strong>{tr(roles[c.role], lang)}</strong></p>
       </article>
     ))}
   </div>
 
-  <h2>{tr(t.past, lang)}</h2>
+  <h2>{tr(t.unitn, lang)}</h2>
+  <p class="kind" style="color:var(--muted)">{tr(t.unitnNote, lang)}</p>
   <div class="table-scroll">
     <table>
-      <thead><tr><th>{tr(t.course, lang)}</th><th>{tr(t.program, lang)}</th><th>{tr(t.years, lang)}</th></tr></thead>
+      <thead><tr><th>{tr(t.course, lang)}</th><th>{tr(t.programme, lang)}</th><th>{tr(t.role, lang)}</th><th>{tr(t.years, lang)}</th></tr></thead>
       <tbody>
-        {pastCourses.map((c) => (
+        {unitn.map((c) => (
           <tr>
-            <td><strong>{tr(c.title, lang)}</strong></td>
-            <td>{tr(c.program, lang)}, {tr(c.university, lang)}</td>
+            <td><strong>{tr(c.title, lang)}</strong><br /><span style="font-size:.85rem;color:var(--muted)">{tr(c.details, lang)}</span></td>
+            <td>{tr(c.programme, lang)}</td>
+            <td>{tr(roles[c.role], lang)}</td>
             <td class="num">{c.years}</td>
           </tr>
         ))}
