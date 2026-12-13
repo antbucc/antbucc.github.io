@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="en" title="Page not found" description="Page not found">
-  <h1>Page not found</h1>
-  <p>The page you are looking for has moved. <a href="/">Go to the home page</a> · <a href="/it">Vai alla home in italiano</a></p>
+  <section style="display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:40px 0">
+    <img src="/img/gala-mascot.png" alt="The GALA 2026 owl mascot, covered in snow, next to the 99 Cannelle fountain" width="280" height="270" />
+    <div>
+      <h1>Page not found</h1>
+      <p class="lede">Even our owl got lost in the snow. The page you are looking for has moved.</p>
+      <p class="lede" lang="it">Anche il nostro gufo si è perso nella neve: la pagina che cerchi è stata spostata.</p>
+      <p><a class="btn primary" href="/">Home</a> <a class="btn" href="/it">Home in italiano</a></p>
+    </div>
+  </section>
 </Base>

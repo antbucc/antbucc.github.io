@@ -9,6 +9,23 @@ export const editorial: { journal: string; role: L }[] = [
   { journal: 'Journal of Object Technology (JOT)', role: { en: 'Associate Editor', it: 'Associate Editor' } },
 ];
 
+export const organizing: { year: number; role: L; event: string; place: L; url: string }[] = [
+  {
+    year: 2026,
+    role: { en: 'General Chair', it: 'General Chair' },
+    event: 'GALA 2026 – 15th Games and Learning Alliance Conference',
+    place: { en: "L'Aquila, Italy · 17–20 November 2026", it: "L'Aquila · 17–20 novembre 2026" },
+    url: 'https://conf.seriousgamessociety.org/',
+  },
+  {
+    year: 2025,
+    role: { en: 'Program Chair', it: 'Program Chair' },
+    event: 'GALA 2025 – Games and Learning Alliance Conference',
+    place: { en: 'Serious Games Society', it: 'Serious Games Society' },
+    url: 'https://conf.seriousgamessociety.org/organization',
+  },
+];
+
 export const memberships: L[] = [
   { en: 'IEEE Senior Member', it: 'IEEE Senior Member' },
   { en: 'Member of the Italian Chapter of the IEEE Intelligent Transportation Systems Society', it: 'Membro del Capitolo Italiano della IEEE Intelligent Transportation Systems Society' },

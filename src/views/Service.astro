@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { tr, type Lang } from '../i18n';
-import { editorial, memberships, awards, reviewerAwards } from '../data/service';
+import { editorial, organizing, memberships, awards, reviewerAwards } from '../data/service';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,6 +13,7 @@ const t = {
   },
   editorial: { en: 'Editorial boards', it: 'Comitati editoriali' },
   community: { en: 'Community', it: 'Comunità scientifica' },
+  conferences: { en: 'Conference organization', it: 'Organizzazione di conferenze' },
   awards: { en: 'Awards', it: 'Premi' },
 };
 ---
@@ -30,6 +31,12 @@ const t = {
           {editorial.map((e) => <tr><td><strong>{e.journal}</strong></td><td class="num">{tr(e.role, lang)}</td></tr>)}
         </tbody>
       </table>
+      <h2>{tr(t.conferences, lang)}</h2>
+      <ul class="awards">
+        {organizing.map((o) => (
+          <li><span class="y">{o.year}</span><span><strong>{tr(o.role, lang)}</strong> · <a href={o.url} rel="noopener">{o.event}</a><br /><span style="color:var(--muted);font-size:.9rem">{tr(o.place, lang)}</span></span></li>
+        ))}
+      </ul>
       <h2>{tr(t.community, lang)}</h2>
       <ul>{memberships.map((m) => <li>{tr(m, lang)}</li>)}</ul>
     </section>

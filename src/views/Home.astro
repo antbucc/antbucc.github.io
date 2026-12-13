@@ -2,48 +2,129 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { tr, url, type Lang } from '../i18n';
-import { profile, tagline, bio, interests, news } from '../data/site';
-import { projects } from '../data/projects';
+import { profile, tagline, bio, news, manifesto, highlight, pillars, facts, gala, cloud } from '../data/site';
+import { projects, byId } from '../data/projects';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const featured = projects.filter((p) => p.featured).slice(0, 6);
 const t = {
   news: { en: 'News', it: 'Novità' },
-  highlights: { en: 'Highlights', it: 'In evidenza' },
+  highlights: { en: 'Projects I lead', it: 'Progetti che guido' },
   all: { en: 'All projects and tools →', it: 'Tutti i progetti e i tool →' },
+  research: { en: 'What I work on', it: 'Di cosa mi occupo' },
+  explore: { en: 'Explore →', it: 'Approfondisci →' },
+  about: { en: 'About', it: 'Chi sono' },
   students: { en: 'Looking for a thesis?', it: 'Cerchi una tesi?' },
   studentsText: {
     en: 'I supervise BSc and MSc theses on serious games, gamification, modeling tools and AI for education.',
     it: 'Seguo tesi triennali e magistrali su serious game, gamification, strumenti di modellazione e AI per l’educazione.',
   },
   topics: { en: 'See open topics →', it: 'Vedi gli argomenti disponibili →' },
+  contact: { en: 'Get in touch', it: 'Contattami' },
+  pubs: { en: 'Publications', it: 'Pubblicazioni' },
+  cloudTitle: { en: 'My research in words', it: 'La mia ricerca in parole' },
+};
+// Interleave cloud words so big ones are spread out: sort by size, then alternate ends
+const sorted = [...cloud].sort((a, b) => b.s - a.s);
+const cloudWords: typeof cloud = [];
+sorted.forEach((w, i) => (i % 2 ? cloudWords.push(w) : cloudWords.unshift(w)));
+// "{{word}}" -> highlighted span, one colour per pillar in order
+const colors = ['#c2410c', '#6d28d9', '#1f4e8c'];
+let n = 0;
+const headline = tr(manifesto, lang)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\{\{(.+?)\}\}/g, (_, w) => `<mark style="--c:${colors[n++ % colors.length]}">${w}</mark>`);
+
+const icons: Record<string, string> = {
+  game: '<path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  model: '<rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v3h11V8M12 11v5"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-9 0 9-3 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/>',
 };
 ---
 <Base lang={lang} description={tr(tagline, lang)}>
-  <section class="hero">
-    <div>
-      <div class="eyebrow">{tr(profile.role, lang)}</div>
-      <h1>{profile.name}</h1>
-      <p class="lede">{tr(tagline, lang)}</p>
-      <ul class="roles">
-        {profile.affiliations.map((a) => (
-          <li><a href={a.url}>{tr(a.name, lang)}</a><br /><span class="unit">{tr(a.unit, lang)}</span></li>
-        ))}
+  <section class="hero2">
+    <div class="hero2-text">
+      <a class="announce" href={highlight.url} rel="noopener">
+        <img src="/img/gala-mascot-badge.png" alt="" width="30" height="30" style="flex-shrink:0" />
+        <span class="announce-label">{tr(highlight.label, lang)}</span>
+        <span><strong>{tr(highlight.title, lang)}</strong> — {tr(highlight.text, lang)}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <p class="hero2-name">{profile.name} · {tr(profile.role, lang)}</p>
+      <h1 class="manifesto" set:html={headline} />
+      <ul class="hero2-aff">
+        {profile.affiliations.map((a) => <li><a href={a.url}>{tr(a.name, lang)}</a> <span>· {tr(a.unit, lang)}</span></li>)}
       </ul>
-      <ul class="links">
-        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-        {profile.links.slice(0, 4).map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}
-      </ul>
+      <div class="hero2-cta">
+        <a class="btn primary" href={url('/research', lang)}>{tr(t.research, lang)}</a>
+        <a class="btn" href={url('/publications', lang)}>{tr(t.pubs, lang)}</a>
+        <a class="btn" href={`mailto:${profile.email}`}>{tr(t.contact, lang)}</a>
+      </div>
     </div>
-    <img class="portrait" src={profile.photo} alt={profile.name} width="260" height="260" />
+    <div class="hero2-photo">
+      <img src={profile.photo} alt={profile.name} width="340" height="340" />
+    </div>
   </section>
+
+  <section aria-labelledby="pillars">
+    <h2 id="pillars" class="sr-only">{tr(t.research, lang)}</h2>
+    <div class="pillars">
+      {pillars.map((p) => (
+        <a class="pillar" href={`${url('/research', lang)}#${p.id}`} style={`--c:${p.color}`}>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[p.icon]} />
+          <h3>{tr(p.title, lang)}</h3>
+          <p>{tr(p.text, lang)}</p>
+          {p.projects.length > 0 && (
+            <ul class="chips">{p.projects.map((id) => <li>{byId(id)?.name}</li>)}</ul>
+          )}
+          <span class="more">{tr(t.explore, lang)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="cloud-wrap" aria-labelledby="cloud-title">
+    <h2 id="cloud-title" class="eyebrow" style="font-family:var(--sans);margin:0 0 .6rem">{tr(t.cloudTitle, lang)}</h2>
+    <ul class="cloud">
+      {cloudWords.map((c, i) => (
+        <li style={`--c:${pillars[c.p].color};--s:${c.s}`}>
+          <a href={`${url('/research', lang)}#${pillars[c.p].id}`} class:list={[{ tilt: i % 5 === 2 }]}>{tr(c.w, lang)}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="facts">
+    {facts.map((f) => <div><strong>{f.value}</strong><span>{tr(f.label, lang)}</span></div>)}
+  </section>
+
+  <section class="gala">
+    <div class="gala-media">
+      <img class="gala-badge" src="/img/gala-mascot-badge.png" alt="GALA 2026 mascot" width="320" height="320" loading="lazy" />
+      <img src={gala.image} alt="GALA 2026 – Games and Learning Alliance Conference, L'Aquila" loading="lazy" width="1300" height="650" />
+    </div>
+    <div class="gala-body">
+      <div class="eyebrow">{tr(gala.role, lang)}</div>
+      <h2 style="margin-top:0">{tr(gala.title, lang)}</h2>
+      <p>{tr(gala.text, lang)}</p>
+      <div class="hero2-cta">
+        {gala.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.url} rel="noopener">{tr(l.label, lang)} ↗</a>)}
+      </div>
+    </div>
+  </section>
+
+  <h2>{tr(t.highlights, lang)}</h2>
+  <div class="grid">
+    {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
+  </div>
+  <p style="margin-top:1.2rem"><a href={url('/projects', lang)}>{tr(t.all, lang)}</a></p>
 
   <div class="two-col">
     <section>
-      <h2>{lang === 'en' ? 'About' : 'Chi sono'}</h2>
+      <h2>{tr(t.about, lang)}</h2>
       {bio.map((p) => <p>{tr(p, lang)}</p>)}
-      <ul class="pills">{interests.map((i) => <li>{tr(i, lang)}</li>)}</ul>
     </section>
     <section>
       <h2>{tr(t.news, lang)}</h2>
@@ -59,10 +140,4 @@ const t = {
       </div>
     </section>
   </div>
-
-  <h2>{tr(t.highlights, lang)}</h2>
-  <div class="grid">
-    {featured.map((p) => <ProjectCard p={p} lang={lang} />)}
-  </div>
-  <p style="margin-top:1.2rem"><a href={url('/projects', lang)}>{tr(t.all, lang)}</a></p>
 </Base>
